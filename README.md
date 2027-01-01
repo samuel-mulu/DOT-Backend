@@ -102,7 +102,19 @@ Then open Branches and set every location on the map. Nobody can check in at a l
 
 Create an empty database whose name ends in `_test`. **The tests erase it.** Apply the migration to it by running `db:deploy` with `DATABASE_URL` pointing there, then, in `backend`, run `npm test` with `TEST_DATABASE_URL` set to it.
 
-## Going live
+## Going live on Render and Vercel
+
+The browser talks only to Vercel. Vercel forwards `/api` to Render, so logins stay safe and no CORS is needed.
+
+1. **Render (this repository):** New > Blueprint, choose the repository. `render.yaml` has the settings. Render asks for `DATABASE_URL` (the Neon address) and `WEB_ORIGIN` (the https address of the website on Vercel; correct it after step 2 if it is different). Every deploy applies new migrations to that database.
+2. **Vercel (the frontend repository):** import it as a Next.js project and add the environment variable `API_URL` with the address of the API, like `https://dot-bakery-api.onrender.com`. After changing it, deploy again: it is read during the build.
+3. Open `https://<your website>/api/health`. It must show `{"ok":true}`.
+4. For a new database, run `npm run db:seed` once on your computer with `DATABASE_URL` and the `ADMIN_...` values in `.env`.
+
+- `WEB_ORIGIN` must be exactly the address people open. Saving is refused on other addresses, such as the preview addresses of Vercel.
+- The free plan of Render sleeps after 15 quiet minutes. The next person then waits about a minute.
+
+## Going live on your own server
 
 - Serve the site over HTTPS and set `WEB_ORIGIN` to that address. Login cookies then become secure-only. Phones give their position only over HTTPS, so check-in does not work without it (except on localhost).
 - In `backend`, run `npm start`. In `frontend`, run `npm run build`, then `npm start`. The API listens only on the same machine; Next.js forwards `/api` and the live connection to it. If you put Nginx in front, allow WebSocket upgrades.

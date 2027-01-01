@@ -1,0 +1,21 @@
+# Render reads this file: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: dot-bakery-api
+    runtime: node
+    region: ohio # next to the Neon database (us-east-2)
+    plan: free # sleeps after 15 quiet minutes. "starter" stays awake. Keep one instance: live updates need it
+    buildCommand: npm run build:render # also applies new database migrations
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL # Render asks for the values below
+        sync: false
+      - key: WEB_ORIGIN # https address of the website on Vercel
+        sync: false

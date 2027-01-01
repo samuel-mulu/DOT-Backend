@@ -1,4 +1,23 @@
+# Packages and generated code
 node_modules
-.env
 src/generated
+dist
+coverage
 *.tsbuildinfo
+
+# Passwords and keys. .env.example is safe to share
+.env
+.env.*
+!.env.example
+
+# Real business data and database backups
+data/*.xlsx
+*.dump
+*.backup
+
+# Logs and files of the computer or editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode
+.idea

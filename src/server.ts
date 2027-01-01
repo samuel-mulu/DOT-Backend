@@ -3,9 +3,11 @@ import { env } from './env';
 import { db } from './lib/db';
 import { startLive } from './lib/live';
 
-const server = app.listen(env.API_PORT, '127.0.0.1', (error) => {
+// On Render the API is reached from outside. Everywhere else only from the same machine.
+const port = env.RENDER ? (env.PORT ?? 10_000) : env.API_PORT;
+const server = app.listen(port, env.RENDER ? '0.0.0.0' : '127.0.0.1', (error) => {
   if (error) throw error;
-  console.log(`API ready on http://localhost:${env.API_PORT}`);
+  console.log(`API ready on http://localhost:${port}`);
 });
 
 startLive(server);

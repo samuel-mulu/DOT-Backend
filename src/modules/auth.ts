@@ -1,5 +1,5 @@
 import argon2 from 'argon2';
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { changePasswordSchema, loginSchema, phone } from '../shared';
 import { audit } from '../lib/audit';
@@ -10,19 +10,22 @@ import { HttpError, body } from '../lib/http';
 export const authRouter = Router();
 
 const REUSE_GRACE_MS = 30_000;
-const loginLimiter = rateLimit({
+const phoneOf = (req: Request) => phone.safeParse(req.body?.phone).data ?? '';
+const limitLogins = (limit: number, keyGenerator: (req: Request) => string) => rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 10,
+  limit,
   skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => `${ipKeyGenerator(req.ip ?? '')}|${phone.safeParse(req.body?.phone).data ?? ''}`,
+  keyGenerator,
   message: { message: 'Too many attempts. Wait 15 minutes and try again.' },
 });
+// The second limit also stops someone who changes or fakes the network address.
+const loginLimiter = [limitLogins(10, (req) => `${ipKeyGenerator(req.ip ?? '')}|${phoneOf(req)}`), limitLogins(30, (req) => phoneOf(req) || ipKeyGenerator(req.ip ?? ''))];
 // Checked when the phone number is unknown, so the answer takes the same time.
 const dummyHash = argon2.hash(newToken());
 
-authRouter.post('/login', loginLimiter, async (req, res) => {
+authRouter.post('/login', ...loginLimiter, async (req: Request, res: Response) => {
   const input = body(loginSchema, req);
   const user = await db.user.findUnique({ where: { phone: input.phone } });
   const valid = await argon2.verify(user?.passwordHash ?? (await dummyHash), input.password);

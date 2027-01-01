@@ -17,7 +17,8 @@ import { transfersRouter } from './modules/transfers';
 import { usersRouter } from './modules/users';
 
 export const app = express();
-app.set('trust proxy', 'loopback'); // Next.js forwards /api from the same machine
+// Only the nearest proxy is believed: Render in front of the API, or Next.js on the same machine. Everything before it can be made up by the sender.
+app.set('trust proxy', env.RENDER ? 1 : 'loopback');
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(express.json({ limit: '500kb' }));
