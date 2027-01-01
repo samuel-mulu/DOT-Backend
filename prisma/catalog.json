@@ -1,0 +1,927 @@
+[
+ {
+  "category": "Cakes & Torta",
+  "name": "ክሬም ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "80",
+   "Dejena": "40",
+   "One Dot": "40"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሬድ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "10",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ብራውን",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "10",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ቦክሰኛ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "25",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ካፕ ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "24",
+   "Dejena": "15",
+   "One Dot": "15"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ድራይ ቸኮሌት ብጸሊም",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ተራሚሶ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "30",
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ቺዝ ኬክ",
+  "unit": "PIECE",
+  "price": "200",
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "24",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ዶናት",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "70",
+   "Dejena": "20",
+   "One Dot": "20"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሚኒ ዶናት",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "10",
+   "Dejena": "4",
+   "One Dot": "4"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ማፍል",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "100",
+   "Dejena": "32",
+   "One Dot": "32"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኢንግሊሽ ኬክ-110",
+  "unit": "PIECE",
+  "price": "110",
+  "branchPrices": {
+   "One Dot": "100"
+  },
+  "standards": {
+   "Dashin": "10",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኢንግሊሽ ኬክ-160",
+  "unit": "PIECE",
+  "price": "160",
+  "branchPrices": {
+   "One Dot": "150"
+  },
+  "standards": {
+   "Dashin": "10",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኢንግሊሽ ኬክ-120",
+  "unit": "PIECE",
+  "price": "120",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኮኮናት ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስዊዝ ቤል ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኦሬንጅ ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ካስቴላ ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቦንቦሊኖ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "146",
+   "Dejena": "40",
+   "One Dot": "40"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ተራሚሶ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሳንቡሳ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "45",
+   "Dejena": "24",
+   "One Dot": "24"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ተቆራጭ ናይ ጾም",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ክሮበት ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ደረቅ ኬክ-120",
+  "unit": "PIECE",
+  "price": "120",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቶርታ 0.5 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቶርታ 1 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቶርታ 1.5 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቶርታ 2 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ኖርማል ቶርታ 3 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ቶርታ 0.5 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ቶርታ 1 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ቶርታ 2 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ድራይ ቸኮሌት ብጸሊምንጻዕዳን",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ደረቅ ብስኩት",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሚኒ ፎኒ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ቸኮሌት",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dejena": "5",
+   "One Dot": "5"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሃኒ ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ሰቸር ኬክ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dejena": "5",
+   "One Dot": "5"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስዊዝ ሮል",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ስፔሻል ቶርታ 1.5 ኪሎ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ካፕችኖ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cakes & Torta",
+  "name": "ደረቅ ኬክ-100",
+  "unit": "PIECE",
+  "price": "100",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፈጢራ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "48",
+   "Dejena": "20",
+   "One Dot": "20"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ተምሪ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18",
+   "Dejena": "4",
+   "One Dot": "4"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "በሽበሽ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18",
+   "Dejena": "4",
+   "One Dot": "4"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሲናመን",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "28",
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፍላወር",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "12",
+   "Dejena": "4",
+   "One Dot": "4"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ክሮሰንት",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "24",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ብስኩት (ቆቆር)",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "62",
+   "Dejena": "20",
+   "One Dot": "20"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፒዛ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "48",
+   "Dejena": "14",
+   "One Dot": "14"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "እምብሽብሽ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18",
+   "Dejena": "12",
+   "One Dot": "12"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሚኒፎን (ፎኮስ)",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "45",
+   "Dejena": "15",
+   "One Dot": "15"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፎከስ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18",
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ጉንጉን ዳቦ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "12",
+   "Dejena": "5",
+   "One Dot": "5"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ባቅላባ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "120",
+   "Dejena": "22",
+   "One Dot": "22"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ስገም ዳቦ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "450",
+   "Dejena": "100",
+   "One Dot": "100"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ቸኮሌት ቻፓታ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "30",
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ባጌት (ሙልሙል)",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "30",
+   "Dejena": "10",
+   "One Dot": "10"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሚኒ ፍላወር",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ዳቦ ሞላላ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "150",
+   "Dejena": "70",
+   "One Dot": "70"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፍላወር ብዓቢዩ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "36",
+   "Dejena": "5",
+   "One Dot": "5"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ፍላወር ብንእሽተይ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "60",
+   "Dejena": "28",
+   "One Dot": "28"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ቸኮሌት ዳቦ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "25",
+   "Dejena": "8",
+   "One Dot": "8"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ተቆራጭ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "18",
+   "Dejena": "6",
+   "One Dot": "6"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ስላይስ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "16",
+   "Dejena": "7",
+   "One Dot": "7"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ዳቦ በነና",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {
+   "Dashin": "145",
+   "Dejena": "100",
+   "One Dot": "100"
+  },
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሚኒ ሲናመን",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ብሬሽ ካሬ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ጥምዝዝ ዳቦ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሕብሽቲ-1600",
+  "unit": "PIECE",
+  "price": "1600",
+  "branchPrices": {
+   "One Dot": "1500"
+  },
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሕብሽቲ-1000",
+  "unit": "PIECE",
+  "price": "1000",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሕምባሻ-1500",
+  "unit": "PIECE",
+  "price": "1500",
+  "branchPrices": {
+   "One Dot": "1400"
+  },
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ሕምባሻ-900",
+  "unit": "PIECE",
+  "price": "900",
+  "branchPrices": {
+   "One Dot": "700"
+  },
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ተቆራጭ ሕብሽቲ-1600",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ተቆራጭ ሕብሽቲ-1000",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ደረቅ ኬክ ዜብራ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ስገም ስላይስ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ደንበስኮ ዳቦ (ቀበሌ)",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": false
+ },
+ {
+  "category": "Bread & Hibshti",
+  "name": "ቦንቦሊኖ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cookies & dry goods",
+  "name": "ኩኪስ-1400",
+  "unit": "KG",
+  "price": "1400",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cookies & dry goods",
+  "name": "ዳቦ ቆሎ-1200",
+  "unit": "KG",
+  "price": "1200",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cookies & dry goods",
+  "name": "ዳቦ ቆሎ-1000",
+  "unit": "KG",
+  "price": "1000",
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cookies & dry goods",
+  "name": "ግርስሊን ስገም",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ },
+ {
+  "category": "Cookies & dry goods",
+  "name": "ግርስሊን ፊኖ",
+  "unit": "PIECE",
+  "price": null,
+  "branchPrices": {},
+  "standards": {},
+  "isActive": true
+ }
+]

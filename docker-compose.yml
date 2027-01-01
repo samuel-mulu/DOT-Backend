@@ -1,0 +1,13 @@
+# PostgreSQL for development only.
+name: dot-bakery
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dot
+      POSTGRES_PASSWORD: dot
+      POSTGRES_DB: dot_bakery
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+volumes:
+  dbdata:

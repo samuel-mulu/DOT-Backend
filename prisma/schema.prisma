@@ -1,0 +1,478 @@
+// Dot Bakery - database schema (PostgreSQL)
+// Dates are stored in the Gregorian calendar and shown in the Ethiopian calendar.
+// Quantities use 3 decimals because cookies are sold by the kilo.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  PRODUCTION
+  CASHIER
+}
+
+enum LocationType {
+  PRODUCTION
+  BRANCH
+}
+
+enum Unit {
+  PIECE
+  KG
+}
+
+enum TransferStatus {
+  SENT
+  RECEIVED
+  CANCELLED
+}
+
+enum CloseStatus {
+  OPEN
+  SUBMITTED
+  VERIFIED
+}
+
+enum PaymentType {
+  CASH
+  MOBILE_BANKING
+}
+
+enum SaleKind {
+  BULK
+  SINGLE
+}
+
+enum HandoverStatus {
+  SENT
+  RECEIVED
+  CANCELLED
+}
+
+// ---------- People and login ----------
+
+model User {
+  id                 String   @id @default(uuid())
+  fullName           String
+  phone              String   @unique
+  passwordHash       String
+  role               Role
+  locationId         String? // required by the API for PRODUCTION and CASHIER
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(false) // true after an admin sets the password
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  location          Location?    @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  sessions          Session[]
+  transfersCreated  Transfer[]   @relation("TransferCreatedBy")
+  transfersReceived Transfer[]   @relation("TransferReceivedBy")
+  closesPrepared    DailyClose[] @relation("ClosePreparedBy")
+  closesVerified    DailyClose[] @relation("CloseVerifiedBy")
+  auditLogs         AuditLog[]
+  attendances       Attendance[]
+  sales             Sale[]
+  handoversGiven    Handover[]   @relation("HandoverGivenBy")
+  handoversReceived Handover[]   @relation("HandoverReceiver")
+
+  @@index([locationId])
+}
+
+// One row per signed-in device. Revoking the row signs the device out.
+model Session {
+  id                String    @id @default(uuid())
+  userId            String
+  refreshTokenHash  String
+  previousTokenHash String? // accepted for a few seconds, for two tabs refreshing together
+  rotatedAt         DateTime  @default(now())
+  userAgent         String?
+  expiresAt         DateTime
+  revokedAt         DateTime?
+  createdAt         DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// What each role may do. ADMIN is not stored here: it always has every permission.
+model RolePermission {
+  role       Role
+  permission String // keys are listed in src/shared/permissions.ts
+
+  @@id([role, permission])
+}
+
+// ---------- Places and products ----------
+
+model Location {
+  id       String       @id @default(uuid())
+  name     String       @unique
+  type     LocationType
+  isActive Boolean      @default(true)
+
+  // Where people may check in and out. Empty only for places made before attendance existed.
+  address           String?
+  latitude          Decimal? @db.Decimal(10, 7)
+  longitude         Decimal? @db.Decimal(10, 7)
+  radiusMeters      Int      @default(150)
+  maxAccuracyMeters Int      @default(100) // a less exact position is refused
+  cashFrom          DateTime @default(dbgenerated("CURRENT_DATE")) @db.Date // cash held here is counted from this day
+
+  users          User[]
+  standards      StandardQuantity[]
+  prices         ProductPrice[]
+  transfersOut   Transfer[]              @relation("TransferFrom")
+  transfersIn    Transfer[]              @relation("TransferTo")
+  dailyCloses    DailyClose[]
+  paymentMethods LocationPaymentMethod[]
+  attendances    Attendance[]
+  sales          Sale[]
+  handoversOut   Handover[]              @relation("HandoverFrom")
+  handoversIn    Handover[]              @relation("HandoverTo")
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id         String  @id @default(uuid())
+  categoryId String
+  name       String  @unique // Tigrinya name, as in the ledger
+  nameEn     String?
+  unit       Unit    @default(PIECE)
+  sortOrder  Int     @default(0)
+  isActive   Boolean @default(true)
+
+  category      Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  prices        ProductPrice[]
+  standards     StandardQuantity[]
+  transferItems TransferItem[]
+  closeLines    DailyCloseLine[]
+  wasteEntries  WasteEntry[]
+  saleItems     SaleItem[]
+
+  @@index([categoryId])
+}
+
+// A new price is a new row, so old reports keep the old price.
+// locationId empty = price for all branches.
+model ProductPrice {
+  id            String   @id @default(uuid())
+  productId     String
+  locationId    String?
+  price         Decimal? @db.Decimal(12, 2) // empty on a branch row = use the general price again
+  effectiveFrom DateTime @db.Date
+  createdAt     DateTime @default(now())
+
+  product  Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  location Location? @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@index([productId, locationId, effectiveFrom])
+}
+
+// Standard daily quantity per branch.
+model StandardQuantity {
+  locationId String
+  productId  String
+  quantity   Decimal @db.Decimal(12, 3)
+
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([locationId, productId])
+}
+
+// ---------- Settings the admin controls ----------
+
+// Cash, Telebirr, CBE and so on.
+model PaymentMethod {
+  id        String      @id @default(uuid())
+  name      String      @unique
+  type      PaymentType
+  sortOrder Int         @default(0)
+  isActive  Boolean     @default(true)
+
+  locations LocationPaymentMethod[]
+  payments  Payment[]
+  sales     Sale[]
+}
+
+// Which payment methods each branch accepts.
+model LocationPaymentMethod {
+  locationId      String
+  paymentMethodId String
+
+  location      Location      @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Cascade)
+
+  @@id([locationId, paymentMethodId])
+}
+
+model WasteReason {
+  id        String  @id @default(uuid())
+  name      String  @unique
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  entries WasteEntry[]
+}
+
+// ---------- Stock movement ----------
+
+// Production to branch, branch to branch, and returns all use this table.
+// The direction comes from the two locations.
+model Transfer {
+  id           String         @id @default(uuid()) // created on the device: a retry cannot save twice
+  receiptNo    Int            @unique @default(autoincrement())
+  paperRef     String? // number of the paper receipt, if one is used
+  fromId       String
+  toId         String
+  businessDate DateTime       @db.Date // the day it left the sender
+  receivedDate DateTime?      @db.Date // the day it counts for the receiver
+  status       TransferStatus @default(SENT)
+  note         String?
+  createdById  String
+  sentAt       DateTime?
+  receivedById String?
+  receivedAt   DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  from       Location       @relation("TransferFrom", fields: [fromId], references: [id], onDelete: Restrict)
+  to         Location       @relation("TransferTo", fields: [toId], references: [id], onDelete: Restrict)
+  createdBy  User           @relation("TransferCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  receivedBy User?          @relation("TransferReceivedBy", fields: [receivedById], references: [id], onDelete: Restrict)
+  items      TransferItem[]
+
+  @@index([fromId, businessDate])
+  @@index([toId, receivedDate])
+  @@index([status])
+}
+
+model TransferItem {
+  transferId       String
+  productId        String
+  quantitySent     Decimal  @db.Decimal(12, 3)
+  quantityReceived Decimal? @db.Decimal(12, 3) // filled when the receiver confirms
+
+  transfer Transfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@id([transferId, productId])
+  @@index([productId])
+}
+
+// ---------- End of day ----------
+
+// One close per branch per day.
+model DailyClose {
+  id           String      @id @default(uuid())
+  locationId   String
+  businessDate DateTime    @db.Date
+  status       CloseStatus @default(OPEN)
+  note         String?
+  preparedById String?
+  submittedAt  DateTime?
+  verifiedById String?
+  verifiedAt   DateTime?
+
+  location     Location         @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  preparedBy   User?            @relation("ClosePreparedBy", fields: [preparedById], references: [id], onDelete: Restrict)
+  verifiedBy   User?            @relation("CloseVerifiedBy", fields: [verifiedById], references: [id], onDelete: Restrict)
+  lines        DailyCloseLine[]
+  payments     Payment[]
+  expenses     Expense[]
+  wasteEntries WasteEntry[]
+
+  @@unique([locationId, businessDate])
+  @@index([businessDate])
+}
+
+// sold = opening + received + transferIn - transferOut - waste - closing
+// The API calculates sold, unitPrice and amount and saves them when the day is submitted.
+model DailyCloseLine {
+  dailyCloseId String
+  productId    String
+  standard     Decimal @default(0) @db.Decimal(12, 3) // the standard quantity on that day
+  opening      Decimal @default(0) @db.Decimal(12, 3)
+  received     Decimal @default(0) @db.Decimal(12, 3) // from production
+  transferIn   Decimal @default(0) @db.Decimal(12, 3) // from other branches
+  transferOut  Decimal @default(0) @db.Decimal(12, 3)
+  waste        Decimal @default(0) @db.Decimal(12, 3) // total of WasteEntry for this product
+  closing      Decimal @default(0) @db.Decimal(12, 3) // counted by the cashier
+  sold         Decimal @default(0) @db.Decimal(12, 3)
+  unitPrice    Decimal @default(0) @db.Decimal(12, 2)
+  saleQuantity Decimal @default(0) @db.Decimal(12, 3) // the part of sold that has a sale receipt
+  saleAmount   Decimal @default(0) @db.Decimal(14, 2) // money of those receipts, at their own price
+  amount       Decimal @default(0) @db.Decimal(14, 2) // (sold - saleQuantity) x unitPrice + saleAmount
+
+  dailyClose DailyClose @relation(fields: [dailyCloseId], references: [id], onDelete: Cascade)
+  product    Product    @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@id([dailyCloseId, productId])
+  @@index([productId])
+}
+
+// Spoiled, damaged or expired stock, with the reason.
+model WasteEntry {
+  id            String  @id @default(uuid())
+  dailyCloseId  String
+  productId     String
+  wasteReasonId String
+  quantity      Decimal @db.Decimal(12, 3)
+  note          String?
+
+  dailyClose  DailyClose  @relation(fields: [dailyCloseId], references: [id], onDelete: Cascade)
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
+  wasteReason WasteReason @relation(fields: [wasteReasonId], references: [id], onDelete: Restrict)
+
+  @@index([dailyCloseId])
+  @@index([productId])
+}
+
+// Money counted at close, one row per payment method.
+model Payment {
+  dailyCloseId    String
+  paymentMethodId String
+  amount          Decimal @db.Decimal(14, 2)
+
+  dailyClose    DailyClose    @relation(fields: [dailyCloseId], references: [id], onDelete: Cascade)
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict)
+
+  @@id([dailyCloseId, paymentMethodId])
+}
+
+// Money taken from the drawer during the day.
+model Expense {
+  id           String  @id @default(uuid())
+  dailyCloseId String
+  reason       String
+  amount       Decimal @db.Decimal(14, 2)
+
+  dailyClose DailyClose @relation(fields: [dailyCloseId], references: [id], onDelete: Cascade)
+
+  @@index([dailyCloseId])
+}
+
+// ---------- Sales with a receipt ----------
+
+// Bulk orders, and single sales when someone wants a receipt. Everything else is found by the count at close.
+model Sale {
+  id              String    @id // created on the device: a retry cannot save twice
+  receiptNo       Int       @unique @default(autoincrement())
+  kind            SaleKind
+  locationId      String
+  businessDate    DateTime  @db.Date
+  customerName    String?
+  customerPhone   String?
+  paymentMethodId String
+  total           Decimal   @db.Decimal(14, 2)
+  note            String?
+  createdById     String
+  createdAt       DateTime  @default(now())
+  cancelledAt     DateTime? // a cancelled sale stays visible
+
+  location      Location      @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict)
+  createdBy     User          @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  items         SaleItem[]
+
+  @@index([locationId, businessDate])
+  @@index([businessDate])
+}
+
+model SaleItem {
+  saleId    String
+  productId String
+  quantity  Decimal @db.Decimal(12, 3)
+  unitPrice Decimal @db.Decimal(12, 2)
+  amount    Decimal @db.Decimal(14, 2)
+
+  sale    Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@id([saleId, productId])
+  @@index([productId])
+}
+
+// ---------- Cash handed to a manager or to production ----------
+
+model Handover {
+  id             String         @id // created on the device: a retry cannot save twice
+  receiptNo      Int            @unique @default(autoincrement())
+  locationId     String // where the cash was
+  businessDate   DateTime       @db.Date
+  amount         Decimal        @db.Decimal(14, 2) // what the giver says
+  receivedAmount Decimal?       @db.Decimal(14, 2) // what the receiver counted
+  status         HandoverStatus @default(SENT)
+  note           String?
+  givenById      String
+  receiverId     String
+  toLocationId   String? // set when production receives it: the cash is now there
+  createdAt      DateTime       @default(now())
+  receivedAt     DateTime?
+
+  location Location @relation("HandoverFrom", fields: [locationId], references: [id], onDelete: Restrict)
+  toLocation Location? @relation("HandoverTo", fields: [toLocationId], references: [id], onDelete: Restrict)
+  givenBy  User     @relation("HandoverGivenBy", fields: [givenById], references: [id], onDelete: Restrict)
+  receiver User     @relation("HandoverReceiver", fields: [receiverId], references: [id], onDelete: Restrict)
+
+  @@index([locationId, businessDate])
+  @@index([receiverId, status])
+  @@index([businessDate])
+}
+
+// ---------- Attendance ----------
+
+// One row per shift. The position is checked by the server, and the distance is kept as proof.
+model Attendance {
+  id               String    @id @default(uuid())
+  userId           String
+  locationId       String
+  workDate         DateTime  @db.Date // the day the shift started
+  checkInAt        DateTime
+  checkInDistance  Int // meters from the place
+  checkInAccuracy  Int
+  checkOutAt       DateTime?
+  checkOutDistance Int?
+  checkOutAccuracy Int?
+  missedCheckOut   Boolean   @default(false) // never checked out, so the hours are unknown
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@index([userId, checkInAt])
+  @@index([workDate])
+  @@index([locationId, workDate])
+}
+
+// ---------- History ----------
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String // for example: transfer.receive, close.reopen, price.change
+  entity    String
+  entityId  String
+  label     String? // name of the changed item at that time
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
